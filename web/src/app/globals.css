@@ -148,12 +148,16 @@ body {
   }
 }
 
-a {
-  color: var(--accent-text);
-  text-decoration: none;
-}
-a:hover {
-  text-decoration: underline;
+/* In the base layer so that classes on links (.btn, .nav-item, text-*) win:
+   an unlayered rule would beat every layered one, whatever its specificity. */
+@layer base {
+  a {
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
 }
 
 :focus-visible {
