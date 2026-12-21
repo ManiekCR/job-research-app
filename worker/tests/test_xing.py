@@ -144,6 +144,7 @@ class FakeResponse:
     def __init__(self, status_code=200, text=""):
         self.status_code = status_code
         self.text = text
+        self.encoding = None
 
     def raise_for_status(self):
         if self.status_code >= 400:
@@ -281,3 +282,31 @@ def test_fetch_waits_before_every_page_request(network):
 
     page_requests = len(network.requested) - 1  # robots.txt itself isn't delayed
     assert network.sleeps == [xing.REQUEST_DELAY_SECONDS] * page_requests
+
+
+class UndeclaredCharsetResponse:
+    """Behaves like a requests response for "Content-Type: text/html" without a charset:
+    `text` is decoded as ISO-8859-1 unless the caller sets `encoding`."""
+
+    status_code = 200
+    encoding = "ISO-8859-1"
+
+    def __init__(self, body: str):
+        self.content = body.encode("utf-8")
+
+    @property
+    def text(self):
+        return self.content.decode(self.encoding)
+
+    def raise_for_status(self):
+        pass
+
+
+def test_get_decodes_pages_as_utf8_when_xing_declares_no_charset(monkeypatch):
+    body = "<p>Über uns: Gehälter für Köche – 14 €</p>"
+    monkeypatch.setattr(xing.requests, "get", lambda *args, **kwargs: UndeclaredCharsetResponse(body))
+    monkeypatch.setattr(xing.time, "sleep", lambda seconds: None)
+    robots = xing.RobotFileParser()
+    robots.parse(ROBOTS_OK.splitlines())
+
+    assert xing._get(LISTING_URLS[0], robots) == body
