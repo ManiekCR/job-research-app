@@ -21,7 +21,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Job Search HQ",
+  title: {
+    template: "%s · Job Search HQ",
+    default: "Job Search HQ",
+  },
   description: "Personal job search dashboard",
 };
 

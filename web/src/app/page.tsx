@@ -7,6 +7,11 @@ import { Reminders } from "./_dashboard/reminders";
 import { SystemStatus } from "./_dashboard/system-status";
 import { ApplicationsPerWeek } from "./_dashboard/applications-per-week";
 import { JobsBySource } from "./_dashboard/jobs-by-source";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: "Dashboard · Job Search HQ" },
+};
 
 // Vercel runs in UTC, so the date is always formatted for Berlin.
 const today = () =>
