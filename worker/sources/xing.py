@@ -202,6 +202,9 @@ def _get(url: str, robots: RobotFileParser) -> str:
     if response.status_code in (403, 429):
         raise _Blocked(f"HTTP {response.status_code} on {url}")
     response.raise_for_status()
+    # Xing sends "text/html" with no charset, so requests would assume ISO-8859-1 and
+    # garble every umlaut ("für" -> "fÃ¼r"). The pages are UTF-8.
+    response.encoding = "utf-8"
     return response.text
 
 
