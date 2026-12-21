@@ -71,6 +71,7 @@ See the "What's not done" section of the root `README.md` for the current list (
 - `web/src/lib/dashboard/aggregate.ts` — pure, tested helpers behind the dashboard (Berlin-timezone week bucketing, top-N, reminders, cost/budget). `web/src/components/app-shell.tsx` is the global shell (desktop sidebar, phone top bar + tab bar; hidden on `/login`).
 - Design system: tokens (light/dark CSS variables, `bg-surface` / `text-text-2` / `border-line` Tailwind colours) and shared classes (`.card`, `.btn`, `.chip`, `.field`, `.select`, `.switch`, `.alert`…) live in `web/src/app/globals.css`, taken from the "Job Search HQ — Web Design Board" Claude artifact. Use the tokens, never raw `zinc-*` / `dark:` classes. Icons are in `web/src/components/icons.tsx`.
 - `web/src/lib/llm/` — LLM provider dispatch (`models.ts`), generation logic + system prompts (`generate-application.ts`, `generate-outreach.ts`).
+- Minijob board, kept separate from the main search: `worker/minijobs_main.py` + `worker/minijob_sources/` (workflow `minijobs.yml`, manual only), rules in `worker/minijobs.py`, tables `minijobs` / `minijob_runs`, page `web/src/app/minijobs/`.
 - `worker/sources/` — one adapter module per job source (`fetch(lookback_hours) -> list[RawJob]` + `SOURCE_NAME` constant); add a source by adding one file + one line in `main.py`'s `SOURCE_MODULES` list.
 - `web/supabase/migrations/` — SQL migrations, applied via `npx supabase db push` from `web/`.
 - Tests: `worker/tests/` (pytest), `web/src/**/*.test.ts` (Vitest); both run in `.github/workflows/test.yml` on every PR.
