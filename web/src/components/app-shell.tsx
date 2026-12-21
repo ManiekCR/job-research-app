@@ -11,11 +11,12 @@ const LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "Dashboard", icon: "dashboard" },
   { href: "/jobs", label: "Jobs", icon: "jobs" },
   { href: "/applications", label: "Applications", icon: "applications" },
+  { href: "/minijobs", label: "Minijobs", icon: "clock" },
   { href: "/profile", label: "Profile", icon: "profile" },
   { href: "/settings", label: "Settings", icon: "settings" },
 ];
 
-// The phone tab bar has room for four; Settings hangs off the avatar in the top bar.
+// The phone tab bar has room for five; Settings hangs off the avatar in the top bar.
 const TAB_LINKS = LINKS.filter((link) => link.href !== "/settings");
 
 // "/jobs/123" still highlights "Jobs"; "/" only matches exactly.

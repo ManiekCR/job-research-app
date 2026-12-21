@@ -35,6 +35,7 @@ Personal, single-user project (sign-ups disabled), built as a portfolio piece fo
 - **Follow-ups** — created automatically (7 days after moving to "Applied"), a panel of today's due reminders, a daily digest email via Vercel cron + Resend.
 - **Networking** — contacts per application, LinkedIn message generation (connection request ≤300 characters, follow-up, thank-you) — always copy-pasted by hand, no LinkedIn automation.
 - **Dashboard** — the home page (`/`): KPI tiles, top jobs not yet acted on, pipeline by status, reminders, weekly charts (jobs scraped per source, applications sent), last scrape run and LLM cost against the monthly budget. Each section streams in independently (`<Suspense>`), every tile and legend entry links to the matching filtered `/jobs` URL, and the charts are hand-rolled SVG with a validated colour palette, keyboard-accessible tooltips and a table view. A navigation bar on every page hides the link to the page you are on.
+- **Minijob board** (`/minijobs`) — a separate search for Minijobs within 8 km of Dahlem / Steglitz or remote, from the sources above plus the Arbeitsagentur job search, with its own button, workflow and tables. Shows the type of work, distance and pay when stated; save, mark applied or dismiss. No LLM calls.
 - **LLM cost tracking** — every call (scoring, CV/letter generation, messages) logs its tokens; estimated $ cost for scoring (via `litellm.completion_cost`).
 
 ## Architecture
@@ -126,6 +127,7 @@ Target < €5/month: web hosting (Vercel), database (Supabase), and email (Resen
 
 ## What's not done
 
+- Minijobs from Indeed and LinkedIn often have no precise location ("distance unknown"), their type of work is guessed from the title outside Arbeitsagentur, and no CV or letter is generated for them.
 - Deliberately modest ATS company list (10 today, the plan aimed for ~150) — see `worker/sources/ats_companies.py`.
 - No German "Lebenslauf" CV template (only one ATS-friendly variant for now).
 - The required German level is computed by the LLM on every scoring run but isn't persisted to the database (would need a dedicated migration).
