@@ -10,6 +10,9 @@ import { Pagination } from "./pagination";
 import { FilterBar } from "./filter-bar";
 import { Icon } from "@/components/icons";
 import { ScoreTile } from "@/components/score-badge";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Jobs" };
 
 // One row of the jobs_overview view (flat: no nested objects).
 type JobRow = {

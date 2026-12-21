@@ -8,6 +8,7 @@ import { EstimateSalary } from "./estimate-salary";
 import { Icon } from "@/components/icons";
 import { formatSalaryRange, type SalaryPeriod } from "@/lib/salary";
 import type { SalaryEstimateView } from "./actions";
+import type { Metadata } from "next";
 
 type JobScore = {
   hard_skills_score: number;
@@ -83,6 +84,28 @@ function DescriptionBlock({ text }: { text: string }) {
       })}
     </div>
   );
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/jobs/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { data: job } = await supabase
+    .from("jobs")
+    .select("title, companies(name)")
+    .eq("user_id", user!.id)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (!job) return { title: "Job not found" };
+
+  const company = asSingle<Company>(job.companies);
+  return { title: company ? `${job.title} – ${company.name}` : job.title };
 }
 
 export default async function JobDetailPage({

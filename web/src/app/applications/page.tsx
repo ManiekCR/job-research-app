@@ -1,6 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
 import { KanbanBoard } from "./kanban-board";
 import { RemindersPanel } from "./reminders-panel";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Applications" };
 
 export default async function ApplicationsPage() {
   const supabase = await createClient();

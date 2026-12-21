@@ -1,6 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
 import { saveProfile } from "./actions";
 import { ProfileEditor } from "./profile-editor";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Profile" };
 
 // Pre-filled from your CV — refine/correct directly in the form.
 const DEFAULT_CV = {

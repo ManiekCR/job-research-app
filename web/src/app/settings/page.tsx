@@ -1,6 +1,9 @@
 import { createClient } from "@/lib/supabase/server";
 import { Icon } from "@/components/icons";
 import { saveLlmCredentials } from "./actions";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Settings" };
 
 export default async function SettingsPage({
   searchParams,
